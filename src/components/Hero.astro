@@ -1,0 +1,40 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const images = [
+  { src: baseUrl('/assets/hero-1.jpg'), href: 'https://unsplash.com/de/fotos/ein-hohes-gebaude-mit-einer-uhr-an-der-seite-cI09n4yMIYc' },
+  { src: baseUrl('/assets/hero-2.jpg'), href: 'https://unsplash.com/de/fotos/ein-sehr-hohes-gebaude-mit-vielen-fenstern-3svDIdPOT6M' },
+  { src: baseUrl('/assets/hero-3.jpg'), href: 'https://unsplash.com/de/fotos/ein-sehr-hohes-gebaude-mit-vielen-fenstern-ivYgEOo7MnQ' },
+  { src: baseUrl('/assets/hero-4.jpg'), href: 'https://unsplash.com/de/fotos/weiss-graues-gebaudekonzept-8yOPWMS46CQ' },
+  { src: baseUrl('/assets/hero-5.jpg'), href: 'https://unsplash.com/de/fotos/ein-paar-hohe-gebaude-mit-vielen-fenstern-duj9YsiNKvM' },
+  { src: baseUrl('/assets/hero-6.jpg'), href: 'https://unsplash.com/de/fotos/die-spiegelung-eines-gebaudes-in-den-fenstern-eines-anderen-gebaudes-QT6ltyDT7UA' },
+  { src: baseUrl('/assets/hero-7.jpg'), href: 'https://unsplash.com/de/fotos/nahaufnahme-des-weissen-gebaudes-tKnda8e9ejM' },
+  { src: baseUrl('/assets/hero-8.jpg'), href: 'https://unsplash.com/de/fotos/ein-hohes-gebaude-mit-zwei-balkonen-und-einer-uhr-sYg7bcIodC8' },
+  { src: baseUrl('/assets/hero-9.jpg'), href: 'https://unsplash.com/de/fotos/eine-nahaufnahme-der-seite-eines-gebaudes-VvhIUx1lITA' },
+  { src: baseUrl('/assets/hero-10.jpg'), href: 'https://unsplash.com/de/fotos/eine-wand-aus-metallquadraten-und-quadraten-a_XIDnN6C0Y' },
+  { src: baseUrl('/assets/hero-11.jpg'), href: 'https://unsplash.com/de/fotos/eine-nahaufnahme-einer-metallstruktur-mit-einem-himmelshintergrund-9u9t6gP8R-s' },
+];
+---
+
+<div class="carousel">
+
+		<div class="carousel-control-button left"><input type="radio" name="carousel-control-input"></div>
+		<div class="carousel-control-button right"><input type="radio" name="carousel-control-input" checked></div>
+
+		<div class="carousel-rotation-direction">
+
+				<ul class="carousel-item-wrapper" style="--_num-elements: 11">
+
+						{images.map((img, i) => (
+							<li class="carousel-item" style={`--_index: ${i + 1}; --_image-url: url('${img.src}')`}>
+								<a href={img.href} target="_blank">Architecture Example {i + 1}</a>
+							</li>
+						))}
+
+						<li class="carousel-ground"></li>
+
+				</ul>
+
+		</div>
+
+</div>
